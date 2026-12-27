@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="源流 CODE ATLAS：一张可交互的编程语言演化图谱。从 1972 年的 C 出发，看懂 31 门语言的诞生、影响、框架生态与主流架构。"
+    />
+    <meta name="theme-color" id="themeColorMeta" content="#0b0f12" />
+    <title>源流 · CODE ATLAS — 从 C 到现在的编程语言演化图谱</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/theme/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="128x128" href="./assets/theme/whale-icon-128.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/theme/apple-touch-icon.png" />
+    <script>
+      try {
+        if (localStorage.getItem('atlas-theme') === 'whale') {
+          document.documentElement.dataset.theme = 'whale';
+          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#06132e');
+        }
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#map">跳到语言星图</a>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="源流 CODE ATLAS 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <img class="brand-avatar" src="./assets/theme/whale-icon-128.png" alt="" width="38" height="38" decoding="async" />
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M14.5 6.5c-4.2 0-5.5 2.6-5.5 6v3.2c0 2.2-1.4 3.5-3.5 3.5 2.1 0 3.5 1.3 3.5 3.5v3.6c0 3.4 1.3 6 5.5 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M25.5 6.5c4.2 0 5.5 2.6 5.5 6v3.2c0 2.2 1.4 3.5 3.5 3.5-2.1 0-3.5 1.3-3.5 3.5v3.6c0 3.4-1.3 6-5.5 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="3.2" fill="var(--lime)"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>源流</strong>
+            <span>CODE ATLAS</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" id="mainNav" aria-label="主导航">
+          <a href="#map" data-nav="map"><span>01</span>星图</a>
+          <a href="#timeline" data-nav="timeline"><span>02</span>编年史</a>
+          <a href="#frameworks" data-nav="frameworks"><span>03</span>框架</a>
+          <a href="#packages" data-nav="packages"><span>04</span>包仓</a>
+          <a href="#architectures" data-nav="architectures"><span>05</span>架构</a>
+          <a href="#compass" data-nav="compass"><span>06</span>罗盘</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题（当前：夜间天文台）" aria-pressed="false" title="切换主题">
+            <span class="theme-toggle-swatch" aria-hidden="true"><i></i><i></i></span>
+            <span class="theme-toggle-label" id="themeToggleLabel">夜间天文台</span>
+          </button>
+          <button class="search-trigger" id="quickSearchBtn" type="button" aria-label="搜索语言（快捷键 /）">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>搜索语言</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="#map"><span>01</span>语言星图</a>
+        <a href="#timeline"><span>02</span>编年史</a>
+        <a href="#frameworks"><span>03</span>框架雷达</a>
+        <a href="#packages"><span>04</span>包与仓库</a>
+        <a href="#architectures"><span>05</span>架构图谱</a>
+        <a href="#compass"><span>06</span>语言罗盘</a>
+        <button type="button" id="mobileThemeBtn"><span>当前主题：<strong id="mobileThemeName">夜间天文台</strong> · 点击切换</span></button>
+        <button type="button" id="mobileSearchBtn">搜索语言 <kbd>/</kbd></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-glow hero-glow-a"></div>
+          <div class="hero-glow hero-glow-b"></div>
+          <div class="hero-watermark">1972</div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow">
+              <span class="pulse-dot"></span>
+              SOURCE / RUN
+              <span class="eyebrow-sep"></span>
+              编程语言演化图谱
+            </p>
+            <h1 id="heroTitle">
+              从一行 <span class="c-glyph">C</span>，<br />
+              到<span class="hero-accent">万物皆可编程</span>。
+            </h1>
+            <p class="hero-lead">
+              五十多年里，语言一次次回答同一个问题：<em>人怎样更高效地指挥机器？</em>
+              沿着 31&nbsp;门语言、214&nbsp;个框架与 10&nbsp;种架构范式，看懂今天的技术世界如何从一行 C 代码长出来。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#map">
+                <span>进入语言星图</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#timeline">
+                <span>沿时间轴漫游</span>
+                <span class="btn-arrow">↘</span>
+              </a>
+            </div>
+            <dl class="hero-stats" id="heroStats" aria-label="站点数据速览">
+              <div class="stat">
+                <dt>演化跨度</dt>
+                <dd><span class="stat-num" data-count="54">0</span><span class="stat-unit">年</span></dd>
+                <small>1972 → 2026</small>
+              </div>
+              <div class="stat">
+                <dt>语言样本</dt>
+                <dd><span class="stat-num" data-count="31">0</span><span class="stat-unit">门</span></dd>
+                <small>从 C 到 Mojo</small>
+              </div>
+              <div class="stat">
+                <dt>框架与生态</dt>
+                <dd><span class="stat-num" data-count="214">0</span><span class="stat-unit">个</span></dd>
+                <small>可检索、可联动</small>
+              </div>
+              <div class="stat">
+                <dt>架构范式</dt>
+                <dd><span class="stat-num" data-count="10">0</span><span class="stat-unit">种</span></dd>
+                <small>配有交互图谱</small>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual">
+            <div class="code-window" id="codeWindow">
+              <div class="cw-bar">
+                <div class="cw-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="cw-title">hello_world.<span id="heroExt">c</span></span>
+                <span class="cw-live"><i></i>AUTO PLAY</span>
+              </div>
+              <div class="cw-body">
+                <div class="cw-meta">
+                  <span class="cw-year" id="heroYear">1972</span>
+                  <div class="cw-title-wrap">
+                    <h2 class="cw-lang" id="heroLang">C</h2>
+                    <p class="cw-tagline" id="heroTagline">把机器装进语言，也把语言带向一切机器。</p>
+                  </div>
+                </div>
+                <pre class="cw-code" id="heroCode" tabindex="0" aria-label="当前语言 Hello World 代码"></pre>
+                <div class="cw-progress" aria-hidden="true"><span id="heroProgress"></span></div>
+              </div>
+              <div class="cw-tabs" id="heroTabs" role="tablist" aria-label="选择语言查看 Hello World"></div>
+              <div class="cw-foot">
+                <span>HELLO, WORLD — 同一句话，穿越 50 年</span>
+                <span id="heroStep">01 / 08</span>
+              </div>
+            </div>
+            <div class="hero-visual-note">
+              <span class="note-line"></span>
+              <p>同一句 <code>Hello, World!</code>，在 8 个时代切片里换了 8 种写法。点击标签，或让它自己往下走。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-ticker" aria-hidden="true">
+          <div class="ticker-track" id="heroTicker"></div>
+        </div>
+      </section>
+
+      <!-- ============ 01 MAP ============ -->
+      <section class="section map-section" id="map" aria-labelledby="mapTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>01</span>
+              <i></i>
+              <em>THE CONSTELLATION</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="mapTitle">语言<span>星图</span></h2>
+              <p>
+                每颗星是一门语言，连线只保留有出处的启发、平台或工具链关系，依据写在每条边上。
+                按领域筛选、拖拽缩放；<strong>单击节点</strong>聚焦并在侧栏速览，<strong>双击节点</strong>（触屏点按）或点「打开完整档案」查看核验版本、官方引用、框架与架构。
+              </p>
+            </div>
+          </header>
+
+          <div class="map-shell reveal">
+            <div class="map-toolbar">
+              <div class="filter-scroller" id="mapFilters" role="group" aria-label="按领域筛选语言"></div>
+              <div class="map-tools">
+                <div class="map-search">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <input id="mapSearch" type="search" placeholder="定位一门语言…" autocomplete="off" aria-label="在星图中定位语言" />
+                  <div class="map-search-results" id="mapSearchResults" hidden></div>
+                </div>
+                <div class="zoom-tools" role="group" aria-label="缩放地图">
+                  <button type="button" data-map-action="zoom-out" aria-label="缩小">−</button>
+                  <button type="button" data-map-action="fit" aria-label="适应视图">适应</button>
+                  <button type="button" data-map-action="zoom-in" aria-label="放大">+</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-layout">
+              <div class="map-stage" id="mapStage">
+                <svg id="languageMap" role="group" aria-label="编程语言影响关系星图"></svg>
+                <div class="map-tip" id="mapTip" hidden></div>
+                <div class="map-hint">
+                  <span class="hint-desktop">拖拽平移 · Ctrl / ⌘ + 滚轮缩放 · 单击节点聚焦 · 双击打开完整档案</span>
+                  <span class="hint-mobile">单指拖拽 · 双指缩放 · 点按节点看档案</span>
+                </div>
+                <div class="map-focus-chip" id="mapFocusChip" hidden></div>
+              </div>
+              <aside class="map-aside" id="mapAside" aria-live="polite"></aside>
+            </div>
+
+            <div class="map-legend">
+              <span><i class="legend-line solid"></i>启发 / 影响 / 平台血缘（已核验）</span>
+              <span><i class="legend-dot"></i>节点大小 ≈ 生态影响力（示意）</span>
+              <span><i class="legend-ring"></i>当前聚焦</span>
+              <span class="legend-note">坐标为阅读而排布，不按时间比例；严格时间顺序见「编年史」。影响边均附官方或维护者来源，详见档案。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 02 TIMELINE ============ -->
+      <section class="section timeline-section" id="timeline" aria-labelledby="timelineTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>02</span>
+              <i></i>
+              <em>THE CHRONICLE</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="timelineTitle">语言<span>编年史</span></h2>
+              <p>
+                六个时代，一条从硬件走向智能的主线。切换年代，看看那一代人面对什么问题、又造出了什么语言。
+                每张卡片都能打开完整档案。
+              </p>
+            </div>
+          </header>
+
+          <div class="timeline-shell reveal">
+            <div class="era-rail" id="eraRail" role="tablist" aria-label="选择年代"></div>
+            <div class="era-panel-wrap" id="eraPanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 03 FRAMEWORKS ============ -->
+      <section class="section framework-section" id="frameworks" aria-labelledby="fwTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>03</span>
+              <i></i>
+              <em>FRAMEWORK RADAR</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="fwTitle">框架<span>雷达</span></h2>
+              <p>
+                语言回答“怎么表达”，框架回答“怎样更快交付”。这里汇总了 31 门语言背后的
+                <strong>214 个框架与核心生态</strong>——每个都附官方链接与现状标注（现行 / 低活跃 / 已停止），支持按类别、语言或关键词筛选。
+              </p>
+            </div>
+          </header>
+
+          <div class="fw-controls reveal">
+            <div class="fw-row">
+              <div class="fw-search">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <input id="fwSearch" type="search" placeholder="搜索框架，如 Spring、React、Flutter…" autocomplete="off" aria-label="搜索框架" />
+              </div>
+              <div class="fw-select-wrap">
+                <label for="fwLang">按语言</label>
+                <select id="fwLang"></select>
+              </div>
+            </div>
+            <div class="fw-cat-row">
+              <div class="fw-cats" id="fwCats" role="group" aria-label="按类别筛选框架"></div>
+              <div class="fw-meta">
+                <span id="fwCount" aria-live="polite"></span>
+                <button class="text-btn" id="fwReset" type="button" hidden>清除筛选</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fw-grid" id="fwGrid"></div>
+          <div class="fw-empty" id="fwEmpty" hidden>
+            <span class="empty-mark">{ }</span>
+            <h3>没有匹配的框架</h3>
+            <p>换一个关键词，或清除筛选再看看。</p>
+            <button class="btn btn-ghost" id="fwEmptyReset" type="button">清除全部筛选</button>
+          </div>
+          <div class="fw-more-wrap">
+            <button class="btn btn-ghost" id="fwMore" type="button">展开更多 <span id="fwMoreCount"></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 PACKAGES ============ -->
+      <section class="section package-section" id="packages" aria-labelledby="pkgTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>04</span>
+              <i></i>
+              <em>PACKAGE BAY</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="pkgTitle">包与<span>仓库</span></h2>
+              <p>
+                语言负责表达，包管理器负责把世界搬进项目。这里整理 <strong>31 门语言的包管理工具、官方仓库、典型命令与边界说明</strong>；
+                没有官方包管理器的语言（如 C / C++）也给出实际通行方案，每条都附官方链接。
+              </p>
+            </div>
+          </header>
+
+          <div class="pkg-layout reveal">
+            <aside class="pkg-nav" aria-label="选择语言查看包管理器">
+              <div class="pkg-nav-head">
+                <div class="pkg-search">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <input id="pkgSearch" type="search" placeholder="筛选语言、工具或仓库…" autocomplete="off" aria-label="搜索包管理器或语言" />
+                </div>
+                <p class="pkg-meta-line" id="pkgStats"></p>
+                <div class="pkg-nav-meta">
+                  <span id="pkgCount" aria-live="polite"></span>
+                  <span>按领域分组</span>
+                </div>
+              </div>
+              <div class="pkg-lang-list" id="pkgLangList" role="group" aria-label="语言列表"></div>
+            </aside>
+            <div class="pkg-panel" id="pkgPanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 05 ARCHITECTURES ============ -->
+      <section class="section arch-section" id="architectures" aria-labelledby="archTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>05</span>
+              <i></i>
+              <em>ARCHITECTURE PATTERNS</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="archTitle">架构<span>图谱</span></h2>
+              <p>
+                语言是材料，架构是建筑的骨架。从分层单体到微服务、事件驱动、Serverless 与链上状态机——
+                选择一种架构，看它的数据流、适配生态与真实取舍，并在面板底部查阅参考来源。
+              </p>
+            </div>
+          </header>
+
+          <div class="arch-layout reveal">
+            <div class="arch-tabs" id="archTabs" role="tablist" aria-label="选择架构模式"></div>
+            <div class="arch-panel" id="archPanel" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 06 COMPASS ============ -->
+      <section class="section compass-section" id="compass" aria-labelledby="compassTitle">
+        <div class="container">
+          <header class="section-head reveal">
+            <div class="section-index">
+              <span>06</span>
+              <i></i>
+              <em>LANGUAGE COMPASS</em>
+            </div>
+            <div class="section-head-row">
+              <h2 id="compassTitle">语言<span>罗盘</span></h2>
+              <p>
+                看完全部，还是不知道该从哪门语言学起？回答两个问题，让罗盘根据你的目标和口味给出三条路线。
+                没有标准答案，只有适不适合当下的你。
+              </p>
+            </div>
+          </header>
+
+          <div class="compass-shell reveal">
+            <div class="compass-main">
+              <div class="compass-question">
+                <div class="q-head">
+                  <span class="q-no">Q1</span>
+                  <h3>你想用它做什么？</h3>
+                </div>
+                <div class="goal-grid" id="goalGrid" role="radiogroup" aria-label="选择目标"></div>
+              </div>
+              <div class="compass-question">
+                <div class="q-head">
+                  <span class="q-no">Q2</span>
+                  <h3>你偏爱哪种气质？</h3>
+                  <span class="q-hint">可多选</span>
+                </div>
+                <div class="style-grid" id="styleGrid" role="radiogroup" aria-multiselectable="true" aria-label="选择风格偏好"></div>
+              </div>
+            </div>
+            <div class="compass-result" id="compassResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-main">
+          <p class="footer-kicker">SOURCE / RUN · 1972 → NOW</p>
+          <p class="footer-quote">一代人写下一门语言，<br />下一代人用它重写世界。</p>
+          <a class="footer-top" href="#top">
+            <span>回到起点</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="footer-meta">
+          <div>
+            <h3>关于这份图谱</h3>
+            <p>面向中文开发者的编程语言演化图谱与入门索引。版本、包管理、框架现状与影响关系核验于 <strong>2026-12-26</strong>；每份语言档案、包仓档案、框架与架构面板都附官方引用，全部来源汇总在 <a class="inline-link" href="./sources.html">引用与核验目录 ↗</a>。星图坐标、节点大小与分类仍是便于理解的编辑示意。</p>
+          </div>
+          <div>
+            <h3>使用提示</h3>
+            <p>按 <kbd>/</kbd> 随时搜索语言；星图支持拖拽 / 缩放；点击框架卡片、语言卡片或罗盘结果打开同一份档案，档案末尾列出全部引用；框架卡片上的「现行 / 低活跃 / 已停止」为核验状态。</p>
+          </div>
+          <div class="footer-colophon">
+            <span>源流 · CODE ATLAS</span>
+            <span>Verified 2026-12-26</span>
+            <span>Built with vanilla HTML / CSS / JS · No trackers</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">源流</div>
+    </footer>
+
+    <!-- ============ LANGUAGE DRAWER ============ -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="lang-drawer" id="langDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭语言档案">✕</button>
+      <div class="drawer-scroll" id="drawerContent"></div>
+    </aside>
+
+    <!-- ============ COMMAND PALETTE ============ -->
+    <div class="command-backdrop" id="commandBackdrop" hidden>
+      <div class="command-panel" role="dialog" aria-modal="true" aria-label="搜索语言">
+        <div class="command-input-wrap">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <input id="commandInput" type="text" placeholder="输入语言名、年代或关键词，如 Rust、1995、AI…" autocomplete="off" spellcheck="false" />
+          <kbd>ESC</kbd>
+        </div>
+        <div class="command-results" id="commandResults"></div>
+        <div class="command-foot">
+          <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+          <span><kbd>Enter</kbd> 打开档案</span>
+          <span><kbd>Esc</kbd> 关闭</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <div class="noscript">「源流」需要启用 JavaScript 才能展示交互式星图与语言档案。</div>
+    </noscript>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
